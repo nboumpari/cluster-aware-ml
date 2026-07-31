@@ -1,0 +1,80 @@
+# ============================================================
+#  msc-thesis — .gitignore
+# ============================================================
+
+# ---- Data ----------------------------------------------------
+# Raw source data is small + public, so it IS tracked for reproducibility.
+# Generated/intermediate data is regenerable from scripts, so it is ignored.
+data/interim/*
+data/processed/*
+data/external/*
+!data/**/.gitkeep
+# If raw data ever becomes large or sensitive, ignore it too:
+# data/raw/*
+# !data/raw/.gitkeep
+
+# ---- Outputs (regenerable) ----------------------------------
+# Ignore model artifacts (regenerable, can be large) but keep the folders.
+outputs/models/**
+!outputs/models/**/
+!outputs/models/**/.gitkeep
+# Figures/tables are cheap to keep tracked. Uncomment to stop tracking them:
+# outputs/figures/**/*
+# outputs/tables/**/*
+# !outputs/**/.gitkeep
+
+# ---- Python (uv / venv) -------------------------------------
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# ---- R / RStudio / renv -------------------------------------
+.Rhistory
+.RData
+.Rproj.user/
+.Ruserdata
+# renv: keep the lockfile (renv.lock) in git, but not the local library
+renv/library/
+renv/local/
+renv/cellar/
+renv/staging/
+renv/sandbox/
+renv/python/
+
+# ---- LaTeX build artifacts ----------------------------------
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.dvi
+*.idx
+*.ilg
+*.ind
+*.xdv
+report/main.pdf
+# ^ compiled thesis PDF is ignored by default; comment out to track the final version
+
+# ---- Literature (paper PDFs are usually copyrighted) --------
+literature/papers/*
+!literature/papers/.gitkeep
+
+# ---- OS / editor cruft --------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*~

@@ -1,0 +1,49 @@
+[project]
+name = "thesis"
+version = "0.1.0"
+description = "Cluster-Aware Machine Learning for Hospital Readmission Prediction"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    # --- core data stack ---
+    "pandas>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.13",
+    # --- modelling ---
+    "scikit-learn>=1.5",
+    "statsmodels>=0.14",
+    "imbalanced-learn>=0.12",   # class-imbalance handling (SMOTE, etc.)
+    "xgboost>=2.1",
+    "lightgbm>=4.5",
+    # --- clustering / dimensionality reduction ---
+    "umap-learn>=0.5",
+    "numba>=0.61",              # modern numba (has cp312 wheels); shap + umap need it
+    # --- interpretation ---
+    "shap>=0.46",
+    # --- visualisation ---
+    "matplotlib>=3.9",
+    "seaborn>=0.13",
+    # --- io / utilities ---
+    "pyarrow>=17",              # fast parquet for interim/processed data
+    "openpyxl>=3.1",            # excel read/write if needed
+    "pyprojroot>=0.3",          # anchor paths at the repo root
+    "tqdm>=4.66",
+    # --- notebooks ---
+    "ipykernel>=6.29",
+    "jupyterlab>=4.2",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.6",               # linter / formatter (optional)
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["python/src/thesis"]
+
+[tool.ruff]
+line-length = 100

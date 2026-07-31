@@ -1,0 +1,20 @@
+# Normalize line endings to LF everywhere (repo + working tree)
+* text=auto eol=lf
+
+# Preserve raw data byte-for-byte (no end-of-line conversion)
+data/raw/** -text
+
+# Jupyter notebooks are JSON text, but noisy to auto-merge
+*.ipynb text
+
+# Treat these as binary (no diff / no EOL conversion)
+*.pdf     binary
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.xlsx    binary
+*.rds     binary
+*.pkl     binary
+*.joblib  binary
+*.parquet binary
