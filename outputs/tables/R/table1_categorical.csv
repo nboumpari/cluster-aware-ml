@@ -1,0 +1,53 @@
+"feature","level","n","pct_of_cohort","readmit_rate"
+"age band","[0-10)",153,0.2,2
+"age band","[10-20)",534,0.8,4.9
+"age band","[20-30)",1121,1.6,7.4
+"age band","[30-40)",2692,3.8,7
+"age band","[40-50)",6828,9.8,7.4
+"age band","[50-60)",12349,17.6,7.1
+"age band","[60-70)",15684,22.4,9
+"age band","[70-80)",17750,25.4,10.2
+"age band","[80-90)",11102,15.9,10.8
+"age band","[90-100)",1760,2.5,9.5
+"race","AfricanAmerican",12625,18,8.7
+"race","Asian",488,0.7,8.4
+"race","Caucasian",52292,74.7,9.2
+"race","Hispanic",1500,2.1,8.1
+"race","Missing",1918,2.7,7.4
+"race","Other",1150,1.6,6.9
+"gender","Female",37229,53.2,9
+"gender","Male",32741,46.8,8.9
+"gender","Unknown/Invalid",3,0,0
+"discharge disposition","Another hospital",1554,2.2,13.8
+"discharge disposition","Home",44317,63.3,6.9
+"discharge disposition","Home + home health",8362,12,9.5
+"discharge disposition","Left AMA",409,0.6,9.5
+"discharge disposition","Other / Unknown",3358,4.8,9.9
+"discharge disposition","SNF / other facility",11973,17.1,15.2
+"admission source","Clinic / HMO referral",1044,1.5,9.6
+"admission source","Emergency room",37260,53.2,9.2
+"admission source","Other / Unknown",5083,7.3,8.9
+"admission source","Physician referral",21746,31.1,8.6
+"admission source","Transfer from facility",4840,6.9,8.4
+"A1C result",">7",2865,4.1,8.6
+"A1C result",">8",6239,8.9,8.2
+"A1C result","None",57128,81.6,9.1
+"A1C result","Norm",3741,5.3,8.6
+"diabetes medication","No",16680,23.8,7.5
+"diabetes medication","Yes",53293,76.2,9.4
+"medication change","Ch",31491,45,9.4
+"medication change","No",38482,55,8.6
+"insulin","Down",7321,10.5,10.5
+"insulin","No",34258,49,8.3
+"insulin","Steady",21617,30.9,9.3
+"insulin","Up",6777,9.7,9.8
+"primary diagnosis","Circulatory",21384,30.6,9.7
+"primary diagnosis","Diabetes",5748,8.2,9.1
+"primary diagnosis","Digestive",6487,9.3,8
+"primary diagnosis","Genitourinary",3440,4.9,9
+"primary diagnosis","Injury",4694,6.7,10.8
+"primary diagnosis","Missing",10,0,20
+"primary diagnosis","Musculoskeletal",4064,5.8,8.4
+"primary diagnosis","Neoplasms",2538,3.6,9.1
+"primary diagnosis","Other",12122,17.3,9
+"primary diagnosis","Respiratory",9486,13.6,7.3

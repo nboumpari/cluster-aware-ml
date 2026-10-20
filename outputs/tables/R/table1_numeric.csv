@@ -1,0 +1,9 @@
+"variable","not_readmitted","readmitted","SMD"
+"time_in_hospital","4.2 (2.9)","4.8 (3.1)",0.196
+"num_lab_procedures","42.7 (19.9)","44.9 (19.3)",0.113
+"num_procedures","1.4 (1.8)","1.4 (1.7)",-0.001
+"num_medications","15.6 (8.3)","16.6 (8.3)",0.127
+"number_outpatient","0.3 (1.1)","0.3 (1.0)",0.03
+"number_emergency","0.1 (0.5)","0.1 (0.6)",0.098
+"number_inpatient","0.2 (0.5)","0.4 (1.0)",0.353
+"number_diagnoses","7.2 (2.0)","7.5 (1.8)",0.159

@@ -9,22 +9,22 @@
   },
 
   // ---- LaTeX (LaTeX Workshop) ----
-  // latexmk runs biber automatically when it detects biblatex.
+  // This MiKTeX has no Perl, so we do NOT use latexmk. Run the passes explicitly.
   "latex-workshop.latex.tools": [
     {
-      "name": "latexmk",
-      "command": "latexmk",
-      "args": [
-        "-pdf",
-        "-interaction=nonstopmode",
-        "-synctex=1",
-        "-file-line-error",
-        "%DOC%"
-      ]
+      "name": "pdflatex",
+      "command": "pdflatex",
+      "args": ["-synctex=1", "-interaction=nonstopmode", "-file-line-error", "%DOC%"]
+    },
+    {
+      "name": "biber",
+      "command": "biber",
+      "args": ["%DOCFILE%"]
     }
   ],
   "latex-workshop.latex.recipes": [
-    { "name": "latexmk (with biber)", "tools": ["latexmk"] }
+    { "name": "pdflatex + biber + pdflatex x2", "tools": ["pdflatex", "biber", "pdflatex", "pdflatex"] },
+    { "name": "pdflatex only", "tools": ["pdflatex"] }
   ],
   "latex-workshop.latex.autoBuild.run": "onSave",
   "latex-workshop.view.pdf.viewer": "tab",

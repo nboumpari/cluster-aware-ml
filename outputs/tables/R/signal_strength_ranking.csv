@@ -1,0 +1,23 @@
+"feature","cramers_v"
+"discharge disposition",0.1095
+"prior inpatient visits",0.0976
+"time in hospital",0.0582
+"age band",0.0519
+"number of diagnoses",0.0452
+"num medications",0.0422
+"prior emergency visits",0.0332
+"diag_1 group",0.0328
+"num lab procedures",0.0307
+"diag_3 group",0.0293
+"diabetes medication",0.0278
+"diag_2 group",0.0269
+"insulin",0.0269
+"prior outpatient visits",0.0167
+"race",0.0161
+"medication change",0.0146
+"admission type",0.0124
+"admission source",0.0116
+"A1C result",0.0102
+"max glucose serum",0.01
+"num procedures",0.0021
+"gender",0.0021

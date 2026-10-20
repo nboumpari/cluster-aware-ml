@@ -1,4 +1,4 @@
-"""Shared utilities for the Python analysis (kept in sync with R/functions/utils.R)."""
+"""Shared utilities for the Python analysis."""
 
 from __future__ import annotations
 
@@ -8,10 +8,9 @@ import pandas as pd
 
 from . import paths
 
-# One project-wide seed (matches the R side).
 SEED = 42
 
-# Missing-value markers in the raw data ("?" is the dataset's NA marker).
+# the raw file writes missing values as "?"
 NA_VALUES = ["", "NA", "?"]
 
 
@@ -21,11 +20,7 @@ def load_raw_encounters() -> pd.DataFrame:
 
 
 def add_target(df: pd.DataFrame) -> pd.DataFrame:
-    """Add ``readmit_30d`` = 1 if ``readmitted == '<30'`` else 0.
-
-    Mirrors ``add_target()`` in R/functions/utils.R so both stacks use the
-    identical target definition.
-    """
+    """Add ``readmit_30d`` = 1 if ``readmitted == '<30'`` else 0."""
     df = df.copy()
     df["readmit_30d"] = (df["readmitted"] == "<30").astype(int)
     return df

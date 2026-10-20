@@ -6,7 +6,7 @@
 # Raw source data is small + public, so it IS tracked for reproducibility.
 # Generated/intermediate data is regenerable from scripts, so it is ignored.
 data/interim/*
-data/processed/*
+# data/processed/*   # processed data IS committed intentionally (comment this line to re-ignore)
 data/external/*
 !data/**/.gitkeep
 # If raw data ever becomes large or sensitive, ignore it too:
@@ -65,12 +65,6 @@ renv/python/
 *.ilg
 *.ind
 *.xdv
-report/main.pdf
-# ^ compiled thesis PDF is ignored by default; comment out to track the final version
-
-# ---- Literature (paper PDFs are usually copyrighted) --------
-literature/papers/*
-!literature/papers/.gitkeep
 
 # ---- OS / editor cruft --------------------------------------
 .DS_Store
@@ -78,3 +72,20 @@ Thumbs.db
 Desktop.ini
 *.swp
 *~
+
+
+# ---- Stray R temp file --------------------------------------
+.RDataTmp*
+
+# ---- Stray duplicate output trees (created if a script runs from R/ not the project root) ----
+R/data/
+R/outputs/
+
+# ---- Reference project (external material, not part of this repo) ----
+REFERENCE PROJECT/
+
+# ---- Private, local only ----
+report/
+outputs/notes/
+literature/
+literature review/

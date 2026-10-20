@@ -1,17 +1,23 @@
 # Cluster-Aware Machine Learning for Hospital Readmission Prediction
 
-*A study of patient heterogeneity using classification and unsupervised learning.*
+MSc in Business Analytics thesis project. It studies 30-day hospital readmission in patients
+with diabetes, using classification models, patient clustering, and a per-cluster evaluation of
+how well the models work for different patient groups.
 
-MSc in Business Analytics thesis project.
+## Dataset
 
-**Dataset:** *Diabetes 130-US Hospitals for Years 1999–2008*, UCI ML Repository (ID 296).
+*Diabetes 130-US Hospitals for Years 1999–2008*, UCI Machine Learning Repository (ID 296).
+101,766 hospital encounters from 71,518 patients. See [`data/README.md`](data/README.md) for the
+source, citation, and file descriptions.
+
+The target is `readmit30`: whether the patient was readmitted within 30 days of discharge.
+About 9% of patients were readmitted, so the classes are imbalanced.
 
 ## Research questions
 
-1. Can ML algorithms accurately predict 30-day hospital readmission?
-2. Can meaningful patient subgroups be identified using clustering?
-3. Do classification models perform differently across patient clusters?
-4. Which patient characteristics matter most within each cluster?
+1. How well can machine learning models predict 30-day readmission?
+2. Can meaningful patient subgroups be found with clustering on mixed-type data?
+3. Do model performance, calibration, and the main risk factors differ across those subgroups?
 
 ## Repository layout
 
@@ -19,23 +25,51 @@ MSc in Business Analytics thesis project.
 msc-thesis/
 ├── data/
 │   ├── raw/          source data: diabetic_data.csv, IDS_mapping.csv
-│   ├── interim/      partially cleaned data
-│   ├── processed/    analysis-ready data
-│   └── external/     third-party reference data
-├── R/                R analysis scripts (open msc-thesis.Rproj in RStudio)
-├── python/
-│   └── src/thesis/   shared helper package
-└── outputs/
-    └── figures/{R,python}/     tables/{R,python}/     models/{R,python}/  (models git-ignored)
+│   └── processed/    modelling dataset and scaling parameters
+├── R/
+│   ├── 01_eda.R            exploratory data analysis
+│   └── 02_preprocessing.R  cohort selection, cleaning, feature engineering, train/test split
+├── python/           Python package scaffold (src/thesis)
+├── outputs/
+│   ├── figures/R/    figures produced by the R scripts
+│   ├── tables/R/     summary tables produced by the R scripts
+│   └── models/       saved models (not tracked)
+├── msc-thesis.Rproj
+└── pyproject.toml
 ```
 
-## Setup
+## Data preparation
+
+- One encounter per patient (the first visit), so each patient appears once.
+- Diagnoses are grouped into ICD-9 chapters following Strack et al. (2014).
+- Rare categories are grouped, and missing values are kept as their own category.
+  No imputation is used.
+- Medication columns used by fewer than 1% of patients are removed.
+- 80/20 train/test split, stratified on the outcome, with seed `222`.
+  Scaling parameters are estimated on the training set only.
+
+## How to run
+
+### R
+
+R 4.5 or later. Open `msc-thesis.Rproj` in RStudio and run the scripts in order, from the
+project root:
+
+1. `R/01_eda.R`
+2. `R/02_preprocessing.R`
+
+Each script asks for `data/raw/diabetic_data.csv` through a file dialog. Exploration and
+preprocessing use base R only.
 
 ### Python
+
 ```bash
 uv sync
 ```
-Creates `.venv` with Python 3.12 and every dependency, and installs `thesis` in editable mode.
 
-### R
-Open `msc-thesis.Rproj` in RStudio.
+This creates a `.venv` with Python 3.12 and installs the `thesis` package in editable mode.
+
+## Data use
+
+The dataset is publicly available from the UCI Machine Learning Repository. Please cite
+Strack et al. (2014) when using it.
