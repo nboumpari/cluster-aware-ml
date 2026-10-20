@@ -27,8 +27,11 @@ msc-thesis/
 │   ├── raw/          source data: diabetic_data.csv, IDS_mapping.csv
 │   └── processed/    modelling dataset and scaling parameters
 ├── R/
-│   ├── 01_eda.R            exploratory data analysis
-│   └── 02_preprocessing.R  cohort selection, cleaning, feature engineering, train/test split
+│   ├── 01_eda.R              exploratory data analysis
+│   ├── 01b_patient_history.R repeat visits and the patients who return most often
+│   ├── 02_preprocessing.R    cohort selection, cleaning, feature engineering, train/test split
+│   └── 03_classification.R   global classification models (logistic regression, elastic net,
+│                             random forest, xgboost)
 ├── python/           Python package scaffold (src/thesis)
 ├── outputs/
 │   ├── figures/R/    figures produced by the R scripts
@@ -56,10 +59,13 @@ R 4.5 or later. Open `msc-thesis.Rproj` in RStudio and run the scripts in order,
 project root:
 
 1. `R/01_eda.R`
-2. `R/02_preprocessing.R`
+2. `R/01b_patient_history.R`
+3. `R/02_preprocessing.R`
+4. `R/03_classification.R`
 
-Each script asks for `data/raw/diabetic_data.csv` through a file dialog. Exploration and
-preprocessing use base R only.
+The first three scripts ask for `data/raw/diabetic_data.csv` through a file dialog and use
+base R only. `03_classification.R` asks for `data/processed/model_data.rds` and needs the
+packages caret, glmnet, randomForest, xgboost and pROC.
 
 ### Python
 
