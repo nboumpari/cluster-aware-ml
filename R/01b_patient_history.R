@@ -95,7 +95,7 @@ print(sum(n_visits[n_visits >= 2]))  # visits that belong to those patients
 
 #png(file.path(fig_dir, "visits_per_patient.png"), width = 1000, height = 650, res = 130)
 vt = table(visit_groups)
-b = barplot(vt, col = "darkturquoise", border = "white", ylim = c(0, max(vt) * 1.15), xlab = "visits in the data", ylab = "patients")
+b = barplot(vt, col = "gray25", border = "white", ylim = c(0, max(vt) * 1.15), xlab = "visits in the data", ylab = "patients")
 text(b, vt, vt, pos = 3)
 #dev.off()
 
@@ -122,7 +122,7 @@ print(round(tapply(f$readmitted == "<30", f_groups, mean), 3))  # <30 rate at th
 
 #png(file.path(fig_dir, "label_vs_next_visit.png"), width = 900, height = 650, res = 130)
 ns = next_share * 100
-b = barplot(ns, col = c("red", "orange", "gray60"), border = "white", ylim = c(0, 110), xlab = "readmitted label of the visit", ylab = "% followed by another visit in the data")
+b = barplot(ns, col = c("#3B5E99", "#8FA9D1", "gray60"), border = "white", ylim = c(0, 110), xlab = "readmitted label of the visit", ylab = "% followed by another visit in the data")
 text(b, ns, round(ns, 1), pos = 3)
 #dev.off()
 
@@ -145,12 +145,12 @@ went_up = d$next_inpatient[has_next] > d$number_inpatient[has_next]
 print(round(tapply(went_up, d$readmitted[has_next], mean), 3))  # share where inpatient count goes up at the next visit
 
 #png(file.path(fig_dir, "readmit_by_visit_number.png"), width = 1000, height = 650, res = 130)
-b = barplot(r30, col = "darkturquoise", border = "white", ylim = c(0, max(r30) * 1.2), xlab = "visit number for the patient", ylab = "% readmitted <30 days")
+b = barplot(r30, col = "gray25", border = "white", ylim = c(0, max(r30) * 1.2), xlab = "visit number for the patient", ylab = "% readmitted <30 days")
 text(b, r30, round(r30, 1), pos = 3)
 #dev.off()
 
 #png(file.path(fig_dir, "inpatient_by_visit_number.png"), width = 1000, height = 650, res = 130)
-b = barplot(inp, col = "darkturquoise", border = "white", ylim = c(0, max(inp) * 1.2), xlab = "visit number for the patient", ylab = "mean prior year inpatient visits")
+b = barplot(inp, col = "gray25", border = "white", ylim = c(0, max(inp) * 1.2), xlab = "visit number for the patient", ylab = "mean prior year inpatient visits")
 text(b, inp, round(inp, 2), pos = 3)
 #dev.off()
 
@@ -180,7 +180,7 @@ for (p in top5) {
 #visit in the whole data. only the inpatient count moves in one direction, because
 #it counts the visits already in the data. the stay variables jump around the
 #average, so these patients are not heavier per stay, they just come back more
-rcol = c("<30" = "red", ">30" = "orange", "NO" = "gray50")
+rcol = c("<30" = "#3B5E99", ">30" = "#8FA9D1", "NO" = "gray50")
 flag_cols = c("diag_diabetes", "a1c_tested", "a1c_high", "insulin_used", "med_change", "came_via_er")
 flag_names = c("main diag diabetes", "A1C tested", "A1C above 8", "insulin used", "medication change", "came via ER")
 for (i in 1:length(top5)) {
@@ -192,17 +192,17 @@ for (i in 1:length(top5)) {
   par(mar = c(4, 4.5, 2.5, 1))
   m = rbind(s$number_inpatient, s$number_emergency, s$number_outpatient)
   top = max(colSums(m), 1)
-  bp = barplot(m, col = c("darkturquoise", "plum", "gray80"), border = "white", ylim = c(0, top * 1.5), names.arg = s$k, xlab = "visit", ylab = "visits in the year before", main = "prior visits and readmitted label")
+  bp = barplot(m, col = c("gray40", "#8FA9D1", "gray80"), border = "white", ylim = c(0, top * 1.5), names.arg = s$k, xlab = "visit", ylab = "visits in the year before", main = "prior visits and readmitted label")
   points(bp, rep(top * 1.3, nrow(s)), pch = 19, cex = 1.3, col = rcol[s$readmitted])
-  legend("topleft", c("inpatient", "emergency", "outpatient"), fill = c("darkturquoise", "plum", "gray80"), border = "white", bty = "n", horiz = TRUE, cex = 0.7)
+  legend("topleft", c("inpatient", "emergency", "outpatient"), fill = c("gray40", "#8FA9D1", "gray80"), border = "white", bty = "n", horiz = TRUE, cex = 0.7)
 
-  plot(s$k, s$time_in_hospital, type = "b", pch = 19, col = "darkturquoise", ylim = c(0, 14), xlab = "visit", ylab = "days", main = "days in hospital")
+  plot(s$k, s$time_in_hospital, type = "b", pch = 19, col = "gray40", ylim = c(0, 14), xlab = "visit", ylab = "days", main = "days in hospital")
   abline(h = mean(f$time_in_hospital), lty = 2, col = "gray40")
-  plot(s$k, s$num_medications, type = "b", pch = 19, col = "darkturquoise", ylim = c(0, max(s$num_medications, 30)), xlab = "visit", ylab = "medications", main = "number of medications")
+  plot(s$k, s$num_medications, type = "b", pch = 19, col = "gray40", ylim = c(0, max(s$num_medications, 30)), xlab = "visit", ylab = "medications", main = "number of medications")
   abline(h = mean(f$num_medications), lty = 2, col = "gray40")
-  plot(s$k, s$num_lab_procedures, type = "b", pch = 19, col = "darkturquoise", ylim = c(0, max(s$num_lab_procedures, 80)), xlab = "visit", ylab = "lab procedures", main = "number of lab procedures")
+  plot(s$k, s$num_lab_procedures, type = "b", pch = 19, col = "gray40", ylim = c(0, max(s$num_lab_procedures, 80)), xlab = "visit", ylab = "lab procedures", main = "number of lab procedures")
   abline(h = mean(f$num_lab_procedures), lty = 2, col = "gray40")
-  plot(s$k, s$number_diagnoses, type = "b", pch = 19, col = "darkturquoise", ylim = c(0, 16), xlab = "visit", ylab = "diagnoses", main = "number of diagnoses")
+  plot(s$k, s$number_diagnoses, type = "b", pch = 19, col = "gray40", ylim = c(0, 16), xlab = "visit", ylab = "diagnoses", main = "number of diagnoses")
   abline(h = mean(f$number_diagnoses), lty = 2, col = "gray40")
 
   #yes/no facts: an empty plot, then a filled square wherever the fact is true
@@ -212,7 +212,7 @@ for (i in 1:length(top5)) {
   for (j in 1:length(flag_cols)) {
     yes = s[[flag_cols[j]]]
     points(s$k, rep(j, nrow(s)), pch = 0, col = "gray80")
-    points(s$k[yes], rep(j, sum(yes)), pch = 15, col = "darkturquoise")
+    points(s$k[yes], rep(j, sum(yes)), pch = 15, col = "gray40")
   }
 
   mtext(paste0("patient ", top5[i], " (", s$gender[1], ", ", s$race[1], ", age ", s$age[1], " at visit 1, ", nrow(s), " visits)"), outer = TRUE, font = 2)
@@ -256,10 +256,10 @@ ch = ext[!(ext$variable %in% c("number_inpatient", "number_emergency", "number_o
 ch = ch[order(ch$smd_11), ]
 par(mar = c(4.5, 9, 3, 1))
 dotchart(ch$smd_11, labels = ch$variable, pch = NA, xlim = range(c(ch$smd_11, ch$smd_top5)), xlab = "SMD against patients with a single visit", main = "what makes frequent visitors different")  #pch = NA draws only the names and lines, the dots come next
-points(ch$smd_11, 1:nrow(ch), pch = 19, col = "darkturquoise")
-points(ch$smd_top5, 1:nrow(ch), pch = 4, col = "red")
+points(ch$smd_11, 1:nrow(ch), pch = 19, col = "gray40")
+points(ch$smd_top5, 1:nrow(ch), pch = 4, col = "#4C72B0")
 abline(v = 0, lty = 2, col = "gray40")
-legend("bottomright", c("patients with 11+ visits", "top 5 patients"), pch = c(19, 4), col = c("darkturquoise", "red"), bty = "n", cex = 0.8)
+legend("bottomright", c("patients with 11+ visits", "top 5 patients"), pch = c(19, 4), col = c("gray40", "#4C72B0"), bty = "n", cex = 0.8)
 par(mar = c(5.1, 4.1, 4.1, 2.1))
 #dev.off()
 
@@ -407,9 +407,9 @@ for (p in top5) {
 
 #png(file.path(fig_dir, "diabetes_severity_by_visits.png"), width = 1100, height = 700, res = 130)
 dm_plot = dm_tab * 100
-b = barplot(t(dm_plot), beside = TRUE, col = c("gray80", "plum", "darkturquoise", "red"), border = "white", ylim = c(0, max(dm_plot) * 1.2), names.arg = c("type 1", "uncontrolled", "complication", "acute complication"), ylab = "% of visits")
+b = barplot(t(dm_plot), beside = TRUE, col = c("gray80", "#8FA9D1", "gray40", "#4C72B0"), border = "white", ylim = c(0, max(dm_plot) * 1.2), names.arg = c("type 1", "uncontrolled", "complication", "acute complication"), ylab = "% of visits")
 text(b, t(dm_plot), round(t(dm_plot), 1), pos = 3, cex = 0.7)
-legend("topleft", c("1 visit", "2 to 10 visits", "11+ visits", "top 5 patients"), fill = c("gray80", "plum", "darkturquoise", "red"), border = "white", bty = "n", cex = 0.8)
+legend("topleft", c("1 visit", "2 to 10 visits", "11+ visits", "top 5 patients"), fill = c("gray80", "#8FA9D1", "gray40", "#4C72B0"), border = "white", bty = "n", cex = 0.8)
 #dev.off()
 
 #yes, clearly worse. every patient counted once, 11+ against single visit: type 1

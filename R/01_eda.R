@@ -16,8 +16,8 @@ fig_w = 1100
 fig_h = 750
 fig_res = 130
 
-col_bar = "blue"
-col_pos = "#C44E52"  #red for the readmitted class
+col_bar = "gray25"
+col_pos = "#4C72B0"  #blue for the readmitted class
 col_ref = "gray30"  #dashed reference lines
 
 # 1. loading the data ----
@@ -273,7 +273,7 @@ write.csv(round(cor_mat, 3), file.path(tab_dir, "numeric_correlation.csv"))
 # Figure 15: correlation heatmap, with the value written in each cell
 p = ncol(cor_mat)
 z = t(cor_mat)[, p:1]  #image() draws from the bottom up, so flip to get row 1 on top
-heat_cols = colorRampPalette(c("#3B4CC0", "white", "#B40426"))(100)
+heat_cols = colorRampPalette(c("gray35", "white", "#3B5E99"))(100)
 # png(file.path(fig_dir, "15_numeric_correlation.png"), width = fig_w, height = fig_h, res = fig_res)
 par(mar = c(10, 10, 4, 2))
 image(1:p, 1:p, z, col = heat_cols, zlim = c(-1, 1), axes = FALSE,
@@ -475,7 +475,7 @@ group_share = group_share[order(group_share[, "diag_1"], decreasing = TRUE), ]
 print(round(group_share, 1))  # Diagnosis-group mix (% of encounters)
 
 # Figure 24: diag_1, diag_2 and diag_3 side by side
-bar_cols = c("darkturquoise", "orange", "gray60")
+bar_cols = c("gray40", "#4C72B0", "gray60")
 # png(file.path(fig_dir, "24_diagnosis_groups_diag123.png"), width = fig_w, height = fig_h, res = fig_res)
 par(mar = c(10, 5, 4, 2))
 barplot(t(group_share), beside = TRUE, border = "white", col = bar_cols, las = 2,
@@ -784,7 +784,7 @@ for (a in age_lv) {
 }
 print(round(rate_mat, 1))  # Readmission rate (%) by age x primary diagnosis (cells with n >= 50)
 
-heat_pal = colorRampPalette(c("#FFFFCC", "#FD8D3C", "#800026"))(100)
+heat_pal = colorRampPalette(c("#F7F7F7", "#8FA9D1", "#3B5E99"))(100)
 zr = range(rate_mat, na.rm = TRUE)
 na_n = length(age_lv); ng = length(grp_lv)
 z = t(rate_mat)[, na_n:1]  #flip so the youngest band is on top
@@ -830,7 +830,7 @@ ord = hclust(as.dist(1 - A))$order
 A = A[ord, ord]
 print(K)  # Feature association matrix built (K x K), clustered order
 
-assoc_pal = colorRampPalette(c("#FFFFFF", "#41B6C4", "#0C2C84"))(100)
+assoc_pal = colorRampPalette(c("#FFFFFF", "#8FA9D1", "#3B5E99"))(100)
 zA = t(A)[, K:1]
 # png(file.path(fig_dir, "39_feature_association_matrix.png"), width = fig_w, height = fig_h, res = fig_res)
 layout(matrix(c(1, 2), nrow = 1), widths = c(6, 1))
@@ -861,7 +861,7 @@ print(round(pr$rotation[, 2], 2))  # PC2 loadings
 print(round(cor(df[num_cols], pr$x[, 1:2]), 2))  # Correlation of each feature with PC1 and PC2
 sc = pr$x[, 1:2]
 xl = range(sc[, 1]); yl = range(sc[, 2])
-dens_ramp = colorRampPalette(c("white", "darkturquoise", "#08306B"))
+dens_ramp = colorRampPalette(c("white", "gray60", "#3B5E99"))
 # png(file.path(fig_dir, "40_pca_by_readmission.png"), width = fig_w, height = fig_h, res = fig_res)
 par(mfrow = c(1, 2), mar = c(5, 5, 4, 2))
 smoothScatter(sc[df$readmit30 == 0, ], xlim = xl, ylim = yl, colramp = dens_ramp,
@@ -934,7 +934,7 @@ for (g in prof_groups) {
 }
 print(round(prof, 2))  # Feature profile (mean z-score) by primary diagnosis group
 
-prof_pal = colorRampPalette(c("#2166AC", "#F7F7F7", "#B2182B"))(100)
+prof_pal = colorRampPalette(c("gray35", "#F7F7F7", "#3B5E99"))(100)
 zmax = max(abs(prof)); zr = c(-zmax, zmax)  #symmetric so white sits exactly at 0
 nf = length(num_cols); nprg = length(prof_groups)
 zp = t(prof)[, nf:1]  #flip so the first feature is on top
