@@ -1,0 +1,5 @@
+"cluster","rho_global_in_cluster_vs_all","top10_shared_with_all","rho_cluster_model_vs_global","top10_shared_with_global"
+1,0.965,9,0.807,8
+2,0.984,10,0.753,7
+3,0.993,10,0.831,9
+4,0.975,9,0.826,7
