@@ -1,0 +1,28 @@
+"scope","attribute","model","groups","auc_gap","oe_gap","tpr_gap","fpr_gap"
+"all","race","global_xgb",3,0.0141,0.146,0.1263,0.0705
+"all","race","cluster_xgb",3,0.0182,0.1059,NA,NA
+"all","race","global_enet",3,0.0223,0.128,0.1305,0.1099
+"all","gender","global_xgb",2,0.0227,0.0025,0.0793,0.0217
+"all","gender","cluster_xgb",2,0.0345,0.0101,NA,NA
+"all","gender","global_enet",2,0.0159,0.0151,0.0866,0.0508
+"all","age","global_xgb",4,0.0589,0.1418,0.2359,0.1606
+"all","age","cluster_xgb",4,0.0701,0.1153,NA,NA
+"all","age","global_enet",4,0.0668,0.1142,0.3558,0.3723
+"cluster 1","race","global_xgb",2,0.1328,0.1179,0.2122,0.0379
+"cluster 1","race","cluster_xgb",2,0.0877,0.1121,NA,NA
+"cluster 1","race","global_enet",2,0.088,0.1312,0.1735,0.0665
+"cluster 1","gender","global_xgb",2,0.0305,0.1079,0.0487,0.0341
+"cluster 1","gender","cluster_xgb",2,7e-04,0.1307,NA,NA
+"cluster 1","gender","global_enet",2,0.0122,0.1229,0.076,0.0886
+"cluster 2","race","global_xgb",2,0.025,0.1617,0.0738,0.0425
+"cluster 2","race","cluster_xgb",2,0.0074,0.1457,NA,NA
+"cluster 2","race","global_enet",2,0.009,0.1291,0.0696,0.0706
+"cluster 2","gender","global_xgb",2,0.0206,0.0985,0.0582,0.0233
+"cluster 2","gender","cluster_xgb",2,0.0262,0.09,NA,NA
+"cluster 2","gender","global_enet",2,0.0032,0.0991,0.0937,0.0307
+"cluster 3","race","global_xgb",2,0.0117,0.0141,0.0023,0.0128
+"cluster 3","race","cluster_xgb",2,0.0166,0.0135,NA,NA
+"cluster 3","race","global_enet",2,0.0543,0.0089,0.0059,0.0357
+"cluster 3","gender","global_xgb",2,0.0659,0.0786,0.1537,0.0107
+"cluster 3","gender","cluster_xgb",2,0.0749,0.0786,NA,NA
+"cluster 3","gender","global_enet",2,0.0568,0.1076,0.1138,0.0591
