@@ -1,7 +1,7 @@
 #02_preprocessing.R
 #turns the raw hospital csv into the table the models use. run it after 01_eda.R.
-#it saves model_data.rds (keeps the factor types), model_data.csv (same table as
-#plain text) and scaling_params.csv into data/processed/
+#it saves model_data.rds (keeps the factor types) and model_data.csv (same table as
+#plain text) into data/processed/
 
 
 # 0. paths and settings ----
@@ -233,25 +233,11 @@ for (cl in c("no", "yes", "died")) {
 model_data$set = ifelse(is_train, "train", "test")
 
 
-# 8. work out how to scale the numbers, using train rows only ----
-#the test set has to stay unseen, so the mean and SD come from the training rows
-#only. the died patients are left out too, since these numbers are for the
-#classification models and those never see them. the saved table stays unscaled.
-#(the clustering logs the counts first, so it works out its own scaling)
-train_rows = model_data$set == "train" & model_data$died == "no"
-scaling_params = data.frame(feature = numeric_features, train_mean = NA, train_sd = NA)
-for (i in seq_along(numeric_features)) {
-  x = model_data[[numeric_features[i]]][train_rows]
-  scaling_params$train_mean[i] = mean(x)
-  scaling_params$train_sd[i] = sd(x)
-}
-#to scale later: z = (x - train_mean) / train_sd, on both train and test
-
-
-# 9. save all and print a quick summary ----
+# 8. save all and print a quick summary ----
+#the table stays unscaled. the classification models don't need scaling (glmnet
+#scales inside, trees don't care), and the clustering does its own in 02b_datasets.R
 saveRDS(model_data, file.path(out_dir, "model_data.rds"))
 write.csv(model_data, file.path(out_dir, "model_data.csv"), row.names = FALSE)
-write.csv(scaling_params, file.path(out_dir, "scaling_params.csv"), row.names = FALSE)
 
 print(nrow(model_data))
 print(length(numeric_features) + length(factor_features))
@@ -268,8 +254,6 @@ alive = model_data$died == "no"
 print(round(prop.table(table(model_data$set[alive], model_data$readmit30[alive]), 1) * 100, 2))
 print(table(model_data$set, model_data$died))  # died patients in train and test
 print(table(model_data$set[alive]))  # rows the classification will use, per split
-
-print(round(cbind(mean = scaling_params$train_mean, sd = scaling_params$train_sd), 2))
 
 str(model_data)
 
